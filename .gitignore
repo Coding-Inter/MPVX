@@ -14,6 +14,10 @@ portable_config/screenshot/
 # ---- 含密钥的本地配置 ----
 portable_config/script-opts/theintrodb.conf
 
+# ---- 本地证书（各家内网不同，不入库；示例文件 *.example 保留）----
+portable_config/certs/*
+!portable_config/certs/*.example
+
 # ---- 系统文件 ----
 Thumbs.db
 desktop.ini

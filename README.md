@@ -20,6 +20,7 @@
 - 🎨 **着色器一键切换** —— 内置 Anime4K、FSRCNNX、AMD FSR、去色带等 20+ 着色器，右键即开即关
 - ⚡ **预设组** —— 插帧、补帧、省电、高画质，一键套用；HDR / 低码率 / 变速等场景自动适配
 - 📋 **右键菜单** —— 播放控制、轨道切换、着色器、预设、工具一应俱全
+- 🔐 **局域网自签证书** —— 支持播放 NAS / dufs / Alist 等自签证书服务器上的视频
 
 ---
 
@@ -32,6 +33,8 @@
 3. 双击 `mpv.exe`，或把视频文件拖到窗口上即可播放
 
 > 可选：双击 `mpv-register.bat` 将 mpv 注册到右键菜单「打开方式」。
+
+> 若需要播放局域网自签证书的文件服务器（如 NAS、dufs、Alist），见下方 [局域网自签证书](#局域网自签证书)。
 
 ---
 
@@ -47,6 +50,9 @@ MPVX/
     ├── profiles.conf           # 预设组
     ├── input.conf              # 快捷键
     ├── menu.conf               # 右键菜单（中文）
+    ├── certs/                  # 本地 CA 证书（自签服务器用）
+    │   ├── lan-ca.pem          # 自己的 CA（本地文件，不入库）
+    │   └── lan-ca.pem.example  # 示例占位，说明格式与用法
     ├── script-opts/            # 脚本选项
     │   ├── modernz.conf        # OSC 界面与配色
     │   └── theintrodb.conf     # 跳过脚本配置（含密钥，不入库）
@@ -107,6 +113,18 @@ MPVX/
 | `battery` | 省电，降低 GPU 开销 |
 
 另有**自动预设**按条件触发：HDR 片源、低码率、变速播放、已看 90% 等场景自动适配。
+
+### 局域网自签证书
+
+播放 NAS / dufs / Alist 等自签证书服务器时，mpv 默认会因 `TLS certificate verification failed` 拒绝播放——浏览器能点「继续前往」硬闯，mpv 没有这个选项。
+
+把服务器的 CA 证书（公钥）复制到 `portable_config\certs\lan-ca.pem` 即可。`mpv.conf` 中已配好：
+
+```conf
+tls-ca-file=~~/certs/lan-ca.pem
+```
+
+该选项是**追加**信任，不影响公共站点；无需额外写 `tls-verify=yes`（默认已是）。示例见 `certs/lan-ca.pem.example`。实际的 `lan-ca.pem` 因各家内网不同，不纳入版本控制。
 
 ---
 
